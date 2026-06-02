@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOLTIVA | AI Smart Energy Optimization Dashboard</title>
+  <!-- Google Fonts: Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- FontAwesome & Lucide Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- ==========================================
+         SIDEBAR NAVIGATION
+         ========================================== -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <!-- Styled Bolt Icon -->
+          <svg class="brand-logo-svg" viewBox="0 0 24 24">
+            <path d="M11 21h-1l1-7H5l7-11h1l-1 7h6z" />
+          </svg>
+        </div>
+        <span class="brand-name">VOLTIVA</span>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="menu-item active" data-tab="overview">
+          <a href="#" class="menu-link">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Overview</span>
+          </a>
+        </li>
+        <li class="menu-item" data-tab="monitoring">
+          <a href="#" class="menu-link">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Energy Monitoring</span>
+          </a>
+        </li>
+        <li class="menu-item" data-tab="analytics">
+          <a href="#" class="menu-link">
+            <i class="fa-solid fa-bolt"></i>
+            <span>Device Analytics</span>
+          </a>
+        </li>
+        <li class="menu-item" data-tab="recommendations">
+          <a href="#" class="menu-link">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>AI Recommendations</span>
+          </a>
+        </li>
+        <li class="menu-item" data-tab="anomaly">
+          <a href="#" class="menu-link">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span>Anomaly Detection</span>
+          </a>
+        </li>
+        <li class="menu-item" data-tab="segmentation">
+          <a href="#" class="menu-link">
+            <i class="fa-solid fa-users-viewfinder"></i>
+            <span>Household Clusters</span>
+          </a>
+        </li>
+        <li class="menu-item" data-tab="simulation">
+          <a href="#" class="menu-link">
+            <i class="fa-solid fa-flask"></i>
+            <span>Simulation Lab</span>
+          </a>
+        </li>
+        <li class="menu-item" data-tab="national">
+          <a href="#" class="menu-link">
+            <i class="fa-solid fa-earth-asia"></i>
+            <span>National Insight</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="indonesia-badge">
+          <div class="flag">
+            <div class="flag-red"></div>
+            <div class="flag-white"></div>
+          </div>
+          <div class="badge-text">
+            <h4>INDONESIA Emas</h4>
+            <p>Visi Digital 2045</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==========================================
+         MAIN CONTENT AREA
+         ========================================== -->
+    <main class="main-content">
+      
+      <!-- HEADER -->
+      <header class="dashboard-header">
+        <div class="header-title">
+          <h1 id="page-title">Smart Energy Workspace</h1>
+          <p id="page-subtitle">Real-time analytical pipeline running 2024 Kaggle electricity simulation</p>
+        </div>
+        <div class="header-controls">
+          <button class="filter-btn" onclick="animateKPIValues()">
+            <i class="fa-solid fa-arrows-rotate"></i> Sync Data
+          </button>
+          <div class="system-status">
+            <span class="status-dot"></span>
+            <span>GRID AI ACTIVE</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==========================================
+           2. OVERVIEW DASHBOARD VIEW (HOME)
+           ========================================== -->
+      <div id="overview" class="view-panel active">
+        <!-- KPI Cards Grid -->
+        <div class="kpi-grid">
+          
+          <div class="glass-card kpi-card accent-glow">
+            <div class="kpi-top">
+              <div class="kpi-info">
+                <p>Daily Consumption</p>
+                <div class="kpi-value-container">
+                  <span class="kpi-value" id="kpi-consumption">0.00 kWh</span>
+                </div>
+              </div>
+              <div class="kpi-icon-box primary">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+            </div>
+            <div class="kpi-trend down">
+              <i class="fa-solid fa-arrow-trend-down"></i> -4.2% from mean baseline
+            </div>
+          </div>
+
+          <div class="glass-card kpi-card accent-glow">
+            <div class="kpi-top">
+              <div class="kpi-info">
+                <p>Estimated Cost</p>
+                <div class="kpi-value-container">
+                  <span class="kpi-value" id="kpi-cost">$0.00</span>
+                </div>
+              </div>
+              <div class="kpi-icon-box warning">
+                <i class="fa-solid fa-dollar-sign"></i>
+              </div>
+            </div>
+            <div class="kpi-trend down">
+              <i class="fa-solid fa-arrow-trend-down"></i> Saved $0.85 today
+            </div>
+          </div>
+
+          <div class="glass-card kpi-card accent-glow">
+            <div class="kpi-top">
+              <div class="kpi-info">
+                <p>Efficiency Rating</p>
+                <div class="kpi-value-container">
+                  <span class="kpi-value" id="kpi-score">0</span>
+                </div>
+              </div>
+              <div class="kpi-icon-box accent">
+                <i class="fa-solid fa-gauge-high"></i>
+              </div>
+            </div>
+            <div class="kpi-trend up">
+              <i class="fa-solid fa-arrow-trend-up"></i> +8 points (Excellent)
+            </div>
+          </div>
+
+          <div class="glass-card kpi-card accent-glow">
+            <div class="kpi-top">
+              <div class="kpi-info">
+                <p>Waste Probability</p>
+                <div class="kpi-value-container">
+                  <span class="kpi-value" id="kpi-waste">0.0%</span>
+                </div>
+              </div>
+              <div class="kpi-icon-box danger">
+                <i class="fa-solid fa-trash-can"></i>
+              </div>
+            </div>
+            <div class="kpi-trend down">
+              <i class="fa-solid fa-arrow-trend-down"></i> Minimal standby loss
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Main Dashboard Overview Grid -->
+        <div class="dashboard-grid-main">
+          
+          <!-- Sparkline / Grid Trend preview -->
+          <div class="glass-card">
+            <div class="card-header">
+              <h3 class="card-title">Grid Synchronization Sparkline</h3>
+              <span class="card-subtitle">Active 10-day consumption trends (kWh)</span>
+            </div>
+            <div style="height: 220px; width: 100%;">
+              <canvas id="sparkline-consumption"></canvas>
+            </div>
+            <div class="chart-insight-box">
+              <i class="fa-solid fa-microchip insight-icon"></i>
+              <div class="insight-desc">
+                <h5>AI Pipeline Active</h5>
+                <p>Linear Regression baseline modeling and Z-Score anomalies running dynamically on local client container.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action panel / Recommendation shortcut -->
+          <div class="glass-card">
+            <div class="card-header">
+              <h3 class="card-title">Live Grid Gateway</h3>
+              <span class="card-subtitle">Active Smart Controller Specs</span>
+            </div>
+            <div class="quick-stats-list">
+              <div class="stat-item">
+                <div class="stat-info-group">
+                  <span class="stat-color-bar primary"></span>
+                  <div>
+                    <div class="stat-text-label">Active Hub</div>
+                    <div class="stat-text-desc">Smart Gateway Node-4</div>
+                  </div>
+                </div>
+                <div class="stat-value-box">
+                  <div class="stat-val">VOLT-GW04</div>
+                  <div class="stat-subval">ID: 94-B6-D2</div>
+                </div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-info-group">
+                  <span class="stat-color-bar accent"></span>
+                  <div>
+                    <div class="stat-text-label">Regression Model</div>
+                    <div class="stat-text-desc">Consumption Prediction</div>
+                  </div>
+                </div>
+                <div class="stat-value-box">
+                  <div class="stat-val text-accent">Active (OLS)</div>
+                  <div class="stat-subval">R² = 0.948</div>
+                </div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-info-group">
+                  <span class="stat-color-bar warning"></span>
+                  <div>
+                    <div class="stat-text-label">Clustering Centroids</div>
+                    <div class="stat-text-desc">K-Means User Groups</div>
+                  </div>
+                </div>
+                <div class="stat-value-box">
+                  <div class="stat-val">k = 3 Clusters</div>
+                  <div class="stat-subval">Silh: 0.74</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ==========================================
+           3. ENERGY MONITORING SECTION
+           ========================================== -->
+      <div id="monitoring" class="view-panel">
+        <div class="glass-card chart-card-full">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Household Energy Consumption Pattern (2024 Dataset Simulation)</h3>
+              <span class="card-subtitle">24-hour demand curve detailing automated peak energy optimization</span>
+            </div>
+            <div class="chart-toggle-group">
+              <button class="chart-toggle-btn active" id="toggle-peak-btn" onclick="togglePeakDetection()">
+                Peak Detection: ON
+              </button>
+            </div>
+          </div>
+          <div class="chart-container-large">
+            <canvas id="monitoringChart"></canvas>
+          </div>
+          <div class="chart-insight-box">
+            <i class="fa-solid fa-clock-rotate-left insight-icon"></i>
+            <div class="insight-desc">
+              <h5>Load-Shifting Recommendation</h5>
+              <p>Energy spikes occur heavily between 18:00 and 21:00 due to combined cooling and primary appliance activation. Throttling AC load during these hours mitigates grid surge penalties.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           4. DEVICE ANALYTICS
+           ========================================== -->
+      <div id="analytics" class="view-panel">
+        <div class="device-analytics-grid">
+          
+          <div class="glass-card">
+            <div class="card-header">
+              <h3 class="card-title">Appliance Breakdown</h3>
+              <span class="card-subtitle">Percentage consumption shares today</span>
+            </div>
+            <div class="donut-chart-container">
+              <canvas id="deviceDonutChart"></canvas>
+              <div class="donut-center-text">
+                <h3>12.4</h3>
+                <p>Total kWh</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-header">
+              <h3 class="card-title">Appliance Performance Registry</h3>
+              <span class="card-subtitle">AI-audited appliance operating states</span>
+            </div>
+            <div class="device-stats-container" id="device-list-container">
+              <!-- Dynamically populated from JS -->
+            </div>
+            <div class="chart-insight-box" style="margin-top: 1.5rem; background: rgba(0, 191, 166, 0.05); border-color: rgba(0, 191, 166, 0.15);">
+              <i class="fa-solid fa-snowflake insight-icon" style="color:var(--accent);"></i>
+              <div class="insight-desc">
+                <h5 style="color:var(--accent);">AC Peak Load Factor</h5>
+                <p>AC contributes the highest energy consumption during peak temperature periods. Optimize by 1.5°C to shave peak charges.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ==========================================
+           5. AI RECOMMENDATION ENGINE
+           ========================================== -->
+      <div id="recommendations" class="view-panel">
+        <div class="glass-card" style="margin-bottom: 1.5rem;">
+          <div class="recommendation-header">
+            <div>
+              <h3 class="card-title">AI Optimization Dispatcher</h3>
+              <span class="card-subtitle">Real-time prescription models trained on aggregate household behaviors</span>
+            </div>
+            <button class="rec-btn" onclick="generateNewRecommendation()">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Generate New Recommendation
+            </button>
+          </div>
+        </div>
+
+        <div class="recommendations-grid" id="recommendations-container">
+          <!-- Dynamically populated from JS -->
+        </div>
+      </div>
+
+      <!-- ==========================================
+           6. ANOMALY DETECTION (Z-SCORE)
+           ========================================== -->
+      <div id="anomaly" class="view-panel">
+        <div class="anomaly-grid">
+          
+          <div class="glass-card">
+            <div class="card-header">
+              <h3 class="card-title">Z-Score Outlier Analysis</h3>
+              <span class="card-subtitle">Visualizing energy waste outliers (Threshold: Z > 2.0 σ)</span>
+            </div>
+            <div style="height: 280px; position: relative;">
+              <canvas id="anomalyChart"></canvas>
+            </div>
+            <div style="margin-top: 1.5rem;" id="active-anomaly-card-wrapper">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-header">
+              <h3 class="card-title">Incident Log</h3>
+              <span class="card-subtitle">Historical energy draw evaluations</span>
+            </div>
+            <div class="anomaly-history-list" id="anomaly-log-container" style="max-height: 480px; overflow-y: auto; padding-right: 0.25rem;">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ==========================================
+           7. HOUSEHOLD SEGMENTATION (K-MEANS)
+           ========================================== -->
+      <div id="segmentation" class="view-panel">
+        <div class="kmeans-grid">
+          
+          <div class="glass-card">
+            <div class="card-header">
+              <h3 class="card-title">K-Means Household Clustered Space</h3>
+              <span class="card-subtitle">Plotting Monthly Consumption vs. Active Peak Hours</span>
+            </div>
+            <div style="height: 320px; position: relative;">
+              <canvas id="kmeansChart"></canvas>
+            </div>
+            <div class="chart-insight-box">
+              <i class="fa-solid fa-circle-info insight-icon" style="color:var(--accent);"></i>
+              <div class="insight-desc">
+                <h5>Algorithmic Classification</h5>
+                <p>Households are grouped based on energy consumption behavior patterns into three optimal clusters using Euclidean distance vectors.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-header">
+              <h3 class="card-title">Cluster Profile Registry</h3>
+              <span class="card-subtitle">Calculated model centroids & properties</span>
+            </div>
+            <div class="cluster-legend">
+              <div class="legend-card efficient">
+                <div class="legend-header-row">
+                  <span class="legend-name" style="color:var(--success);">Efficient Users (Green)</span>
+                  <span class="legend-share">40% share</span>
+                </div>
+                <p class="legend-stats">Mean: 220 kWh/mo | Peak: 3.8h</p>
+                <p style="font-size:0.7rem; color:var(--text-muted);">Consistently offloads heavy usage away from grid stress periods.</p>
+              </div>
+              <div class="legend-card normal">
+                <div class="legend-header-row">
+                  <span class="legend-name" style="color:var(--warning);">Normal Users (Yellow)</span>
+                  <span class="legend-share">45% share</span>
+                </div>
+                <p class="legend-stats">Mean: 360 kWh/mo | Peak: 8.2h</p>
+                <p style="font-size:0.7rem; color:var(--text-muted);">Standard household footprint. High potential for automatic load-shifting.</p>
+              </div>
+              <div class="legend-card high">
+                <div class="legend-header-row">
+                  <span class="legend-name" style="color:var(--danger);">High Consumption (Red)</span>
+                  <span class="legend-share">15% share</span>
+                </div>
+                <p class="legend-stats">Mean: 550 kWh/mo | Peak: 13.5h</p>
+                <p style="font-size:0.7rem; color:var(--text-muted);">Heavy cooling and standby loads. Requires immediate AI smart gateway intervention.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ==========================================
+           8. SIMULATION LAB (INTERACTIVE FEATURE)
+           ========================================== -->
+      <div id="simulation" class="view-panel">
+        <div class="simulation-grid">
+          
+          <!-- Inputs Card -->
+          <div class="glass-card">
+            <div class="card-header">
+              <h3 class="card-title">Simulation Parameters</h3>
+              <span class="card-subtitle">Adjust appliance state vectors to recalculate Linear Regression</span>
+            </div>
+            <div class="sim-form-group">
+              
+              <div class="sim-input-box">
+                <label>Appliance Target</label>
+                <select id="appliance-select" class="sim-select">
+                  <option value="ac" selected>Air Conditioner</option>
+                  <option value="refrigerator">Smart Refrigerator</option>
+                  <option value="microwave">High-Efficiency Microwave</option>
+                  <option value="electronics">Home Server / Entertainment Hub</option>
+                </select>
+              </div>
+
+              <div class="sim-input-box">
+                <label>Power Target <span class="sim-input-label-val" id="power-val">1200 W</span></label>
+                <input type="range" id="power-slider" class="sim-range" min="100" max="3000" step="50" value="1200">
+              </div>
+
+              <div class="sim-input-box">
+                <label>Operating Duration <span class="sim-input-label-val" id="duration-val">180 mins</span></label>
+                <input type="range" id="duration-slider" class="sim-range" min="10" max="720" step="10" value="180">
+              </div>
+
+              <div class="sim-input-box">
+                <label>Ambient Room Temp <span class="sim-input-label-val" id="temp-val">24 °C</span></label>
+                <input type="range" id="temp-slider" class="sim-range" min="16" max="35" step="1" value="24">
+              </div>
+
+              <div class="sim-input-box">
+                <label>Active Occupants <span class="sim-input-label-val" id="occupancy-val">3 people</span></label>
+                <input type="range" id="occupancy-slider" class="sim-range" min="1" max="8" step="1" value="3">
+              </div>
+
+              <div class="sim-input-box">
+                <label>Integrated Smart Meter</label>
+                <div class="sim-toggle-container">
+                  <div class="sim-toggle-option">
+                    <input type="radio" id="smartmeter-yes" name="smartmeter" value="yes" checked>
+                    <label for="smartmeter-yes">INTEGRATED</label>
+                  </div>
+                  <div class="sim-toggle-option">
+                    <input type="radio" id="smartmeter-no" name="smartmeter" value="no">
+                    <label for="smartmeter-no">STANDARD</label>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Outputs Card -->
+          <div class="glass-card sim-results-card">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">Calculated Regression Prediction</h3>
+                <span class="card-subtitle">Real-time OLS inference output</span>
+              </div>
+              
+              <div class="sim-results-top">
+                <div class="sim-gauge-wrapper">
+                  <div class="sim-gauge-canvas-box">
+                    <canvas id="simGaugeCanvas"></canvas>
+                    <div class="sim-gauge-text">
+                      <div id="sim-gauge-score-txt" class="sim-gauge-score">90</div>
+                      <div class="sim-gauge-lbl">EFFICIENCY</div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="sim-metrics-box">
+                  <div class="sim-metric-tile">
+                    <span class="sim-metric-lbl">Predicted Energy Draw</span>
+                    <div class="sim-metric-val kwh" id="sim-predicted-kwh">0.000 kWh</div>
+                  </div>
+                  <div class="sim-metric-tile">
+                    <span class="sim-metric-lbl">Estimated Tariffs Cost</span>
+                    <div class="sim-metric-val cost" id="sim-estimated-cost">$0.00</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-rec-alert">
+              <div class="sim-rec-title">
+                <i class="fa-solid fa-circle-nodes"></i> AI REGRESSION RECOMMENDATION:
+              </div>
+              <p class="sim-rec-text" id="sim-rec-text">
+                Appliance vectors are balanced. System is running under efficient thermal envelope.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ==========================================
+           9. NATIONAL ENERGY INSIGHT
+           ========================================== -->
+      <div id="national" class="view-panel">
+        
+        <div class="national-grid">
+          
+          <!-- Interactive Map Card -->
+          <div class="glass-card map-card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Indonesia Digital Grid Transformation 2045</h3>
+                <span class="card-subtitle">Hover over grids to sync telemetry statistics</span>
+              </div>
+            </div>
+            <div class="map-container">
+              <!-- Stylized Interactive Vector SVG Map of Indonesia -->
+              <svg class="indonesia-svg" viewBox="0 0 800 350">
+                <!-- Sumatra -->
+                <path class="svg-province mid-waste" data-region="Sumatra" d="M30 60 L140 160 L120 180 L10 80 Z" />
+                <!-- Java & Bali -->
+                <path class="svg-province low-waste" data-region="Java-Bali" d="M120 220 L300 240 L310 240 L315 238 M300 240 L310 240 L305 245 Z" />
+                <rect class="svg-province low-waste" data-region="Java-Bali" x="120" y="215" width="180" height="15" rx="5" />
+                <rect class="svg-province low-waste" data-region="Java-Bali" x="305" y="222" width="12" height="8" rx="2" />
+                <!-- Kalimantan -->
+                <path class="svg-province high-waste" data-region="Kalimantan" d="M200 90 L270 90 L290 140 L270 180 L180 170 L170 120 Z" />
+                <!-- Sulawesi -->
+                <path class="svg-province mid-waste" data-region="Sulawesi" d="M340 100 L380 100 L380 135 L350 145 L380 160 L390 200 L370 200 L360 165 L330 150 Z" />
+                <!-- Nusa Tenggara & Papua -->
+                <path class="svg-province high-waste" data-region="Papua-Maluku-NusaTenggara" d="M330 240 L450 245 L480 230 M450 100 L470 120 L480 160 L460 200 L440 200 Z" />
+                <path class="svg-province high-waste" data-region="Papua-Maluku-NusaTenggara" d="M500 130 L530 110 L590 120 L610 180 L580 210 L500 200 Z" />
+                
+                <!-- Tiny scattered grid islands (Stylized visual accents) -->
+                <circle cx="325" cy="235" r="4" class="svg-province low-waste" data-region="Java-Bali" />
+                <circle cx="340" cy="236" r="4" class="svg-province high-waste" data-region="Papua-Maluku-NusaTenggara" />
+                <circle cx="360" cy="238" r="4" class="svg-province high-waste" data-region="Papua-Maluku-NusaTenggara" />
+                <circle cx="380" cy="240" r="5" class="svg-province high-waste" data-region="Papua-Maluku-NusaTenggara" />
+                <circle cx="410" cy="242" r="5" class="svg-province high-waste" data-region="Papua-Maluku-NusaTenggara" />
+                
+                <!-- Grid Labels -->
+                <text x="50" y="110" fill="#64748B" font-size="10" font-family="Poppins" font-weight="bold">SUMATERA</text>
+                <text x="210" y="248" fill="#64748B" font-size="10" font-family="Poppins" font-weight="bold">JAWA-BALI</text>
+                <text x="210" y="130" fill="#64748B" font-size="10" font-family="Poppins" font-weight="bold">KALIMANTAN</text>
+                <text x="385" y="130" fill="#64748B" font-size="10" font-family="Poppins" font-weight="bold">SULAWESI</text>
+                <text x="530" y="160" fill="#64748B" font-size="10" font-family="Poppins" font-weight="bold">PAPUA</text>
+              </svg>
+              <!-- Map Hover Tooltip -->
+              <div class="map-tooltip" id="indonesia-map-tooltip">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- National Analysis & Details -->
+          <div class="glass-card national-details-card">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title" id="national-prov-title">Regional Grid Load</h3>
+                <span class="card-subtitle">Specific telemetry indicators</span>
+              </div>
+              <p style="font-size:0.82rem; color:var(--text-dim); line-height: 1.5; margin-bottom: 1.25rem;" id="national-prov-desc">
+                Select a province grid sector to review regional optimization indicators and ESG potentials.
+              </p>
+              
+              <div class="national-stats-mini" id="national-prov-ministats">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="national-essay-box" style="margin-top: 1.25rem;">
+              <strong>National Strategy Summary:</strong> "Smart household data enables up to <strong>15–20% reduction</strong> in national energy waste through AI-based decentralized optimization systems, driving Indonesia's net-zero roadmap toward 2045."
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Secondary national chart showing waste comparisons -->
+        <div class="glass-card">
+          <div class="card-header">
+            <h3 class="card-title">Inter-Grid Waste & Loss Audits</h3>
+            <span class="card-subtitle">Benchmarked transmission energy leakage rate (%) by island region</span>
+          </div>
+          <div style="height: 220px; position: relative;">
+            <canvas id="nationalWasteChart"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ==========================================
+           MODEL REGISTRY (DATA SCIENCE PIPELINE)
+           ========================================== -->
+      <section class="model-registry-section">
+        <h2 class="model-section-title">
+          <i class="fa-solid fa-server"></i> VOLTIVA ML Model Registry
+        </h2>
+        <div class="models-grid">
+          
+          <!-- Regression Card -->
+          <div class="glass-card model-card">
+            <div class="card-header">
+              <h4 class="card-title">Linear Regression OLS</h4>
+              <span class="card-subtitle">Energy Predictor</span>
+            </div>
+            <div class="model-formula">
+              Y = β₀ + β₁X₁ + β₂X₂ + β₃X₃ + ε
+            </div>
+            <p class="model-math-desc">
+              Predicts absolute appliance load. Fits coefficients on historical temperature, duration, power, and smart meter controls.
+            </p>
+            <div class="model-metrics-list">
+              <div class="model-metric-row">
+                <span class="model-metric-label">Model Accuracy</span>
+                <span class="model-metric-value" style="color:var(--accent);">R² = 0.948</span>
+              </div>
+              <div class="model-metric-row">
+                <span class="model-metric-label">Training Size</span>
+                <span class="model-metric-value">10,000 observations</span>
+              </div>
+              <div class="model-metric-row">
+                <span class="model-metric-label">Solver Type</span>
+                <span class="model-metric-value">Ordinary Least Squares</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- K-Means Clustering Card -->
+          <div class="glass-card model-card kmeans-top">
+            <div class="card-header">
+              <h4 class="card-title">K-Means Clustering</h4>
+              <span class="card-subtitle">User Behavior Profiler</span>
+            </div>
+            <div class="model-formula">
+              arg min_S Σ Σ ||x - μ_i||²
+            </div>
+            <p class="model-math-desc">
+              Segments households based on monthly consumption and peak usage ratios. Segments are utilized to customize automated recommendations.
+            </p>
+            <div class="model-metrics-list">
+              <div class="model-metric-row">
+                <span class="model-metric-label">Cluster Count (k)</span>
+                <span class="model-metric-value">k = 3 Clusters</span>
+              </div>
+              <div class="model-metric-row">
+                <span class="model-metric-label">Silhouette Coefficient</span>
+                <span class="model-metric-value" style="color:var(--accent);">S = 0.742</span>
+              </div>
+              <div class="model-metric-row">
+                <span class="model-metric-label">Convergence Steps</span>
+                <span class="model-metric-value">12 Iterations</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Z-Score Card -->
+          <div class="glass-card model-card zscore-top">
+            <div class="card-header">
+              <h4 class="card-title">Z-Score Outlier Audit</h4>
+              <span class="card-subtitle">Anomaly Detector</span>
+            </div>
+            <div class="model-formula">
+              Z = (X - μ) / σ
+            </div>
+            <p class="model-math-desc">
+              Calculates daily usage divergence against rolling mean. Identifies and flags wastage surges exceeding threshold limits.
+            </p>
+            <div class="model-metrics-list">
+              <div class="model-metric-row">
+                <span class="model-metric-label">Alert Threshold</span>
+                <span class="model-metric-value" style="color:var(--danger);">Z > 2.0 σ</span>
+              </div>
+              <div class="model-metric-row">
+                <span class="model-metric-label">Grid Alert Rate</span>
+                <span class="model-metric-value">1.4% anomalous days</span>
+              </div>
+              <div class="model-metric-row">
+                <span class="model-metric-label">Window Context</span>
+                <span class="model-metric-value">45 Days Rolling</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Custom Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
